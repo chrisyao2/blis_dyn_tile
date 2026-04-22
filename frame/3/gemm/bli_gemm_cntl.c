@@ -262,15 +262,25 @@ bool bli_gemm_cntl_init
 	      dim_t        nr_scale      = 1;
 	      dim_t        nr_pack_scale = 1;
 	const dim_t        kr_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_KR, cntx );
-	const dim_t        mc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_MC, cntx );
-	const dim_t        mc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_MC, cntx );
+	      dim_t        mc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_MC, cntx );
+	      dim_t        mc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_MC, cntx );
 	      dim_t        mc_scale      = 1;
-	const dim_t        nc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_NC, cntx );
-	const dim_t        nc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_NC, cntx );
+	      dim_t        nc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_NC, cntx );
+	      dim_t        nc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_NC, cntx );
 	      dim_t        nc_scale      = 1;
-	const dim_t        kc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_KC, cntx );
-	const dim_t        kc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_KC, cntx );
+	      dim_t        kc_def        = bli_cntx_get_blksz_def_dt( dt_comp, BLIS_KC, cntx );
+	      dim_t        kc_max        = bli_cntx_get_blksz_max_dt( dt_comp, BLIS_KC, cntx );
 	      dim_t        kc_scale      = 1;
+
+	// Override tile sizes via environment variables if set.
+	gint_t env_mc = bli_env_get_var( "BLIS_MC", -1 );
+	if ( env_mc > 0 ) { mc_def = env_mc; mc_max = env_mc; }
+
+	gint_t env_nc = bli_env_get_var( "BLIS_NC", -1 );
+	if ( env_nc > 0 ) { nc_def = env_nc; nc_max = env_nc; }
+
+	gint_t env_kc = bli_env_get_var( "BLIS_KC", -1 );
+	if ( env_kc > 0 ) { kc_def = env_kc; kc_max = env_kc; }
 
 	if ( im == BLIS_1M )
 	{
